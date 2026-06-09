@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelLead Pro - CRM</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>✈️ TravelLead Pro</h1>
+        <p>Smart Travel Agency CRM Dashboard</p>
+    </header>
+
+    <!-- HERO -->
+    <div class="hero">
+        <img src="https://i.pinimg.com/736x/ad/e3/35/ade3351308b0835d862fc9e720d8d87f.jpg" alt="Travel">
+        <div class="hero-text">
+            <h2>Plan Dream Vacations 🌍</h2>
+            <p>Manage leads, bookings & customers easily</p>
+        </div>
+    </div>
+
+    <!-- STATS -->
+    <section class="stats">
+
+        <div class="card">
+            <h2 id="totalLeads">0</h2>
+            <p>Total Leads</p>
+        </div>
+
+        <div class="card">
+            <h2 id="newLeads">0</h2>
+            <p>New Leads</p>
+        </div>
+
+        <div class="card">
+            <h2 id="contactedLeads">0</h2>
+            <p>Contacted Leads</p>
+        </div>
+
+        <div class="card">
+            <h2 id="convertedLeads">0</h2>
+            <p>Converted Leads</p>
+        </div>
+
+    </section>
+
+<!-- IMAGE CAROUSEL -->
+<section class="carousel-section">
+
+    <h2 class="section-title">🌍 Explore Destinations</h2>
+    <p class="section-subtitle">Swipe through top travel places</p>
+
+    <div class="carousel-wrapper">
+
+        <div class="carousel-slide active">
+            <img src="https://i.pinimg.com/736x/8b/3b/bf/8b3bbf87786997403f1e49b66cf653c2.jpg">
+            <h3>Bali</h3>
+        </div>
+
+        <div class="carousel-slide">
+            <img src="https://i.pinimg.com/1200x/5c/bf/a9/5cbfa9f8a8cd131b8bd8f95012335022.jpg">
+            <h3>Goa</h3>
+        </div>
+
+        <div class="carousel-slide">
+            <img src="https://i.pinimg.com/736x/40/cf/1a/40cf1ac3db374b033c4bb2384ae620b1.jpg">
+            <h3>Kerala</h3>
+        </div>
+
+    </div>
+
+    <!-- DOTS -->
+    <div class="dots">
+        <span class="dot active" onclick="goSlide(0)"></span>
+        <span class="dot" onclick="goSlide(1)"></span>
+        <span class="dot" onclick="goSlide(2)"></span>
+    </div>
+
+</section>
+
+    <!-- ADD LEAD FORM -->
+    <section class="form-section">
+
+        <h2>➕ Add New Travel Lead</h2>
+
+        <form id="leadForm">
+
+            <input type="text" id="name" placeholder="Customer Name" required>
+            <input type="email" id="email" placeholder="Email Address" required>
+            <input type="text" id="phone" placeholder="Phone Number" required>
+            <input type="text" id="destination" placeholder="Destination" required>
+
+            <select id="packageType">
+                <option>Family</option>
+                <option>Honeymoon</option>
+                <option>Adventure</option>
+                <option>Solo</option>
+            </select>
+
+            <input type="text" id="source" placeholder="Lead Source">
+
+            <textarea id="notes" placeholder="Follow-up Notes"></textarea>
+
+            <button type="submit">Add Lead ✈️</button>
+
+        </form>
+
+    </section>
+
+    <!-- SEARCH + FILTER -->
+    <section class="controls">
+
+        <input type="text" id="searchInput" placeholder="🔍 Search by name or destination">
+
+        <select id="filterStatus">
+            <option value="All">All Leads</option>
+            <option value="New">New</option>
+            <option value="Contacted">Contacted</option>
+            <option value="Converted">Converted</option>
+        </select>
+
+    </section>
+
+    <!-- LEADS TABLE -->
+    <section class="table-section">
+
+        <h2>📋 Customer Leads</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Destination</th>
+                    <th>Package</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="leadTable"></tbody>
+
+        </table>
+
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
